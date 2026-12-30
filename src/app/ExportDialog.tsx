@@ -1,6 +1,7 @@
 // The Export dialog: pick watches, pre-flight checks, build the project zip. Loaded on demand with
 // the exporter (zip writer, engine sources, build scripts), which first paint doesn't need.
 
+import { track } from './analytics';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Download, Check, TriangleExclamationPoint } from 'lucide-static';
 import { DEVICES, getDevice, DEFAULT_PRODUCTS } from '../core/devices';
@@ -115,7 +116,7 @@ export function ExportDialog({ design, current, lit, onClose }: { design: Design
             <strong>{busy ? 'Building your project…' : done ? 'Saved to Downloads' : !picked.length ? 'Pick at least one watch' : !design.elements.length ? 'Add something to the face first' : 'Ready to build'}</strong>
             <span className="note">{done ? done : `${picked.length} watch${picked.length === 1 ? '' : 'es'} · ${p.fonts.length} font${p.fonts.length === 1 ? '' : 's'} · ${design.elements.length} elements`}</span>
           </div>
-          <button className="btn primary" disabled={busy || !ready} onClick={go}>
+          <button className="btn primary" disabled={busy || !ready} onClick={() => { track('export-zip'); go(); }}>
             <I svg={Download} /> {busy ? 'Building…' : done ? 'Download again' : 'Download .zip'}
           </button>
         </div>

@@ -2,6 +2,7 @@
 // Finds the helper, pairs once, runs its setup, shows the plugged-in watch, then builds and
 // copies the face with live progress. The zip + build.sh path stays below it as the fallback.
 
+import { track } from '../analytics';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, TriangleExclamationPoint, Download, Watch } from 'lucide-static';
 import type { Design } from '../../core/schema';
@@ -78,8 +79,10 @@ export function HelperInstall({ design, current, picked }: { design: Design; cur
       const { zip } = await buildZip(design, [device]);
       const { job } = await h.install(zip, device);
       const j = await follow(job, (snap) => setPhase({ k: 'installing', job: snap, device }));
-      if (j.state === 'done') setPhase({ k: 'done', name: j.result?.name ?? design.name, device });
-      else setPhase({ k: 'failed', problem: j.problem! });
+      if (j.state === 'done') {
+        track('install-on-watch');
+        setPhase({ k: 'done', name: j.result?.name ?? design.name, device });
+      } else setPhase({ k: 'failed', problem: j.problem! });
     } catch (e) {
       setPhase({ k: 'failed', problem: errProblem(e) });
     }
@@ -129,8 +132,10 @@ export function HelperInstall({ design, current, picked }: { design: Design; cur
       handoff(zip, design.name, undefined, {
         onProgress: (j, state) => {
           if (!j) return;
-          if (state === 'done') setPhase({ k: 'done', name: j.result?.name ?? design.name, device: j.result?.device ?? current });
-          else if (state === 'failed' && j.problem) setPhase({ k: 'failed', problem: j.problem });
+          if (state === 'done') {
+            track('install-on-watch');
+            setPhase({ k: 'done', name: j.result?.name ?? design.name, device: j.result?.device ?? current });
+          } else if (state === 'failed' && j.problem) setPhase({ k: 'failed', problem: j.problem });
           else setPhase({ k: 'installing', job: j, device: j.result?.device ?? current });
         },
         onMissing: () => setPhase({ k: 'failed', problem: { code: 'helper_missing', title: 'Dialed Helper isn’t open', fix: 'Open Dialed Helper (or get it below), then try again. If Safari blocked the window, allow pop-ups for this site.', action: 'retry' } }),

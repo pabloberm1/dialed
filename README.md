@@ -171,6 +171,12 @@ npm run verify:faces   # compile every template with Garmin's compiler (needs th
 cd helper && go test ./...   # Dialed Helper
 ```
 
+## Privacy
+
+Designs and photos never leave your browser. The public site counts visits with [GoatCounter](https://www.goatcounter.com)
+(no cookies, no personal data) plus a few anonymous events (setup finished, export, install), so we can see whether
+Dialed is useful. Running it yourself or on a fork counts nothing.
+
 ## License
 
 MIT © Pablo Bermudez-Canete. Fonts: SIL Open Font License (see `public/fonts/licenses`). Icons: Lucide (ISC).

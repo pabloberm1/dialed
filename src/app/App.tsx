@@ -14,6 +14,7 @@ import { TabBar } from './TabBar';
 import { NewFaceDialog } from './NewFaceDialog';
 import { validDevice, bootOk, type Boot } from './boot';
 import { boundField, normalizeDesign, newId, type Design, type Element } from '../core/schema';
+import { track } from './analytics';
 import { linkHash, designFromHash } from '../core/share';
 import { aiPrompt } from '../core/aiPrompt';
 import { Inspector } from './Inspector';
@@ -303,6 +304,7 @@ export function App({ library, boot }: { library: Library; boot: Boot }) {
 
   const finishOnboarding = (r: OnboardingResult, how: 'done' | 'skipped') => {
     setOnboarding(how);
+    track(how === 'done' ? 'setup-finished' : 'setup-skipped');
     setOnboardingOpen(false);
     if (r.deviceId) {
       setItem('dialed:device', r.deviceId);
@@ -348,6 +350,7 @@ export function App({ library, boot }: { library: Library; boot: Boot }) {
       window.prompt('Copy this link:', url);
       return;
     }
+    track('share-link');
     toast(droppedImages ? 'Link copied, without images (too big for a link). Share the .json file to keep them.' : 'Link copied');
   };
 
