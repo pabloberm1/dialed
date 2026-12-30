@@ -1,0 +1,38 @@
+/* "Install on my watch" (Dialed Helper) in the Export dialog. */
+.hx { display: grid; gap: 12px; padding: 16px; border-radius: var(--r-lg); background: var(--fill); box-shadow: inset 0 0 0 0.5px var(--separator); }
+.hx-ready, .hx-done { box-shadow: inset 0 0 0 1px var(--accent-line); background: var(--accent-soft); }
+.hx-error, .hx-watch-problem { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 45%, transparent); }
+.hx-main { display: flex; align-items: center; gap: 14px; }
+.hx-main .ring-c, .hx-main .ring-c > span, .hx-main .ring-c .i { display: grid; place-items: center; line-height: 0; }
+.hx-main .ring-c .i { width: 20px; height: 20px; }
+.hx-main .ring-c .i svg { width: 20px; height: 20px; display: block; }
+.hx-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.hx-text strong { font-size: var(--t-callout); }
+.hx-text .note { line-height: 1.4; }
+.hx-actions { display: flex; gap: 8px; flex: none; }
+.hx-actions .btn { height: 34px; padding: 0 16px; border-radius: var(--r-pill); }
+.hx-steps { list-style: none; margin: 0 0 0 62px; padding: 0; display: grid; gap: 6px; }
+.hx-step { display: flex; align-items: center; gap: 8px; color: var(--label-2); flex-wrap: wrap; }
+.hx-step.pending { color: var(--label-3); }
+.hx-step.running { color: var(--label); }
+.hx-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--fill-2); }
+.hx-dot .i svg { width: 10px; height: 10px; }
+.hx-step.done .hx-dot, .hx-step.skipped .hx-dot { background: var(--good); color: #fff; }
+.hx-step.running .hx-dot { background: transparent; border: 2px solid var(--ring-track); border-top-color: var(--accent-text); animation: hx-spin 0.9s linear infinite; }
+.hx-step.failed .hx-dot { background: var(--bad); }
+.hx-step.needs_user .hx-dot { background: var(--warn); }
+.hx-bar { flex-basis: 100%; height: 3px; border-radius: 2px; background: var(--ring-track); overflow: hidden; margin-left: 24px; max-width: 260px; }
+.hx-bar i { display: block; height: 100%; background: var(--accent-text); transition: width 0.3s; }
+.hx-get { margin: 0 0 0 62px; padding-left: 18px; display: grid; gap: 6px; color: var(--label-2); }
+.hx-get strong { color: var(--label); }
+.hx-log { margin-left: 62px; }
+.hx-log summary { cursor: pointer; color: var(--label-3); }
+.hx-log pre { white-space: pre-wrap; font: 11.5px/1.4 ui-monospace, Menlo, monospace; color: var(--label-3); max-height: 160px; overflow: auto; background: var(--fill); padding: 8px; border-radius: 8px; }
+.export-fallback > summary { cursor: pointer; color: var(--label-2); font-weight: 500; padding: 4px 0; }
+.export-fallback[open] > summary { margin-bottom: 10px; }
+@keyframes hx-spin { to { transform: rotate(360deg); } }
+@media (max-width: 900px) {
+  .hx-main { flex-wrap: wrap; }
+  .hx-actions { width: 100%; justify-content: flex-end; }
+  .hx-steps, .hx-get, .hx-log { margin-left: 0; }
+}

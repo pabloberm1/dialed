@@ -1,0 +1,14 @@
+{
+  "v": 1, "name": "Goals", "author": "Dialed", "description": "Three rings for steps, intensity minutes and floors. Each one turns gold when you hit the goal.",
+  "bg": { "color": "#000000" },
+  "settings": { "hour12": "system", "units": "system", "aodShift": true, "aodGrid": false, "lowPowerSeconds": false },
+  "elements": [
+    { "type": "gaugeArc", "name": "Steps", "x": 500, "y": 500, "field": "steps", "r": 455, "start": 0, "end": 360, "width": 50, "cap": "round", "color": "#ff0055", "track": "#550000", "segments": 1, "gap": 3, "aod": "hide", "rules": [{ "when": "goal", "color": "#ffaa00" }] },
+    { "type": "gaugeArc", "name": "Intensity minutes", "x": 500, "y": 500, "field": "activeMinutes", "r": 395, "start": 0, "end": 360, "width": 50, "cap": "round", "color": "#aaff00", "track": "#555500", "segments": 1, "gap": 3, "aod": "hide", "rules": [{ "when": "goal", "color": "#ffaa00" }] },
+    { "type": "gaugeArc", "name": "Floors", "x": 500, "y": 500, "field": "floors", "r": 335, "start": 0, "end": 360, "width": 50, "cap": "round", "color": "#00ffff", "track": "#005555", "segments": 1, "gap": 3, "aod": "hide", "rules": [{ "when": "goal", "color": "#ffaa00" }] },
+    { "type": "date", "x": 500, "y": 345, "format": "ddd d", "font": "barlowc-semibold", "size": 48, "case": "upper", "tracking": 6, "color": "#aaaaaa", "aod": "dim" },
+    { "type": "time", "x": 500, "y": 480, "part": "hm", "sep": ":", "lead": true, "font": "barlowc-bold", "size": 190, "color": "#ffffff", "aod": "show" },
+    { "type": "data", "x": 500, "y": 620, "field": "steps", "fmt": "commas", "font": "barlowc-semibold", "size": 54, "color": "#ff0055", "aod": "hide", "rules": [{ "when": "goal", "color": "#ffaa00" }] },
+    { "type": "text", "x": 500, "y": 672, "text": "STEPS", "font": "barlowc-semibold", "size": 30, "tracking": 6, "color": "#555555", "aod": "hide" }
+  ]
+}

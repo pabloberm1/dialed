@@ -1,0 +1,12 @@
+{
+  "v": 1, "name": "Night", "author": "Dialed", "description": "All red, low light, kind to your eyes at 3 a.m. and to the battery.",
+  "bg": { "color": "#000000" },
+  "settings": { "hour12": "system", "units": "system", "aodShift": true, "aodGrid": false, "lowPowerSeconds": false },
+  "elements": [
+    { "type": "arc", "x": 500, "y": 500, "r": 470, "start": -40, "end": 40, "width": 4, "cap": "round", "color": "#550000", "aod": "hide" },
+    { "type": "icon", "x": 500, "y": 170, "icon": "moon", "size": 56, "color": "#aa0000", "aod": "hide" },
+    { "type": "time", "x": 500, "y": 480, "part": "hm", "sep": ":", "lead": false, "font": "barlowc-light", "size": 300, "color": "#ff0000", "aod": "show" },
+    { "type": "date", "x": 500, "y": 680, "format": "dddd", "font": "barlowc-semibold", "size": 50, "case": "upper", "tracking": 10, "color": "#aa0000", "aod": "dim" },
+    { "type": "data", "x": 500, "y": 790, "field": "bodyBattery", "prefix": "BB ", "font": "barlowc-semibold", "size": 40, "color": "#aa0000", "aod": "hide" }
+  ]
+}

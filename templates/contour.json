@@ -1,0 +1,191 @@
+{
+  "v": 1,
+  "name": "Numerals",
+  "author": "Dialed",
+  "description": "Twelve big numerals hugging the rim, simple hands, the date in the middle.",
+  "bg": {
+    "color": "#000000"
+  },
+  "settings": {
+    "hour12": "system",
+    "units": "system",
+    "aodShift": true,
+    "aodGrid": false,
+    "lowPowerSeconds": false
+  },
+  "elements": [
+    {
+      "type": "text",
+      "name": "1",
+      "x": 696,
+      "y": 161,
+      "text": "1",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#555555",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "name": "2",
+      "x": 839,
+      "y": 304,
+      "text": "2",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#555555",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "name": "3",
+      "x": 892,
+      "y": 500,
+      "text": "3",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "name": "4",
+      "x": 839,
+      "y": 696,
+      "text": "4",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#555555",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "name": "5",
+      "x": 696,
+      "y": 839,
+      "text": "5",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#555555",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "name": "6",
+      "x": 500,
+      "y": 892,
+      "text": "6",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "name": "7",
+      "x": 304,
+      "y": 839,
+      "text": "7",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#555555",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "name": "8",
+      "x": 161,
+      "y": 696,
+      "text": "8",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#555555",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "name": "9",
+      "x": 108,
+      "y": 500,
+      "text": "9",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "name": "10",
+      "x": 161,
+      "y": 304,
+      "text": "10",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#555555",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "name": "11",
+      "x": 304,
+      "y": 161,
+      "text": "11",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#555555",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "name": "12",
+      "x": 500,
+      "y": 108,
+      "text": "12",
+      "font": "barlowc-light",
+      "size": 120,
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "date",
+      "x": 500,
+      "y": 360,
+      "format": "ddd",
+      "font": "barlowc-semibold",
+      "size": 44,
+      "case": "upper",
+      "tracking": 8,
+      "color": "#ff5555",
+      "aod": "dim"
+    },
+    {
+      "type": "date",
+      "x": 500,
+      "y": 640,
+      "format": "d",
+      "font": "barlowc-light",
+      "size": 90,
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "hands",
+      "x": 500,
+      "y": 500,
+      "style": "baton",
+      "hourLength": 230,
+      "hourWidth": 26,
+      "minuteLength": 330,
+      "minuteWidth": 18,
+      "color": "#ffffff",
+      "minuteColor": "#ffffff",
+      "seconds": true,
+      "secondLength": 350,
+      "secondWidth": 5,
+      "secondColor": "#ff5555",
+      "center": 16,
+      "centerColor": "#ff5555",
+      "aod": "dim"
+    }
+  ]
+}

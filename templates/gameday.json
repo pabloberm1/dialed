@@ -1,0 +1,99 @@
+{
+  "v": 1,
+  "name": "Game Day",
+  "author": "Dialed",
+  "description": "Make it your team: their colors, a chant, your next game. Swap the text and colors in a minute.",
+  "bg": {
+    "color": "#000000"
+  },
+  "settings": {
+    "hour12": "system",
+    "units": "system",
+    "aodShift": true,
+    "aodGrid": false,
+    "lowPowerSeconds": false
+  },
+  "elements": [
+    {
+      "type": "rect",
+      "x": 500,
+      "y": 150,
+      "w": 1000,
+      "h": 300,
+      "radius": 0,
+      "stroke": 0,
+      "color": "#0055aa",
+      "aod": "hide"
+    },
+    {
+      "type": "rect",
+      "x": 500,
+      "y": 312,
+      "w": 1000,
+      "h": 24,
+      "radius": 0,
+      "stroke": 0,
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "x": 500,
+      "y": 200,
+      "text": "GO TEAM",
+      "font": "anton",
+      "size": 80,
+      "tracking": 6,
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "time",
+      "x": 500,
+      "y": 520,
+      "part": "hm",
+      "sep": ":",
+      "lead": false,
+      "font": "anton",
+      "size": 250,
+      "color": "#ffffff",
+      "aod": "show"
+    },
+    {
+      "type": "date",
+      "x": 500,
+      "y": 700,
+      "format": "ddd d mmm",
+      "font": "barlowc-bold",
+      "size": 48,
+      "case": "upper",
+      "tracking": 8,
+      "color": "#55aaff",
+      "aod": "dim"
+    },
+    {
+      "type": "text",
+      "x": 500,
+      "y": 790,
+      "text": "NEXT: SAT 7PM",
+      "font": "barlowc-bold",
+      "size": 44,
+      "tracking": 4,
+      "color": "#aaaaaa",
+      "aod": "hide"
+    },
+    {
+      "type": "data",
+      "x": 500,
+      "y": 870,
+      "field": "steps",
+      "fmt": "commas",
+      "prefix": "",
+      "suffix": " STEPS",
+      "font": "barlowc-semibold",
+      "size": 34,
+      "color": "#555555",
+      "aod": "hide"
+    }
+  ]
+}

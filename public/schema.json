@@ -1,0 +1,2437 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pabloberm1/dialed/blob/main/public/schema.json",
+  "title": "Dialed watch face design",
+  "description": "A Garmin watch face for Dialed. Screen is 1000x1000 design units, center 500,500. Angles clockwise from 12 o'clock.",
+  "type": "object",
+  "required": [
+    "elements"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "author": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "bg": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "image": {
+          "type": "string",
+          "description": "data:image/png;base64,…"
+        },
+        "imageDim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "hour12": {
+          "enum": [
+            "system",
+            "12",
+            "24"
+          ]
+        },
+        "units": {
+          "enum": [
+            "system",
+            "metric",
+            "statute"
+          ]
+        },
+        "aodShift": {
+          "type": "boolean"
+        },
+        "aodGrid": {
+          "type": "boolean"
+        },
+        "lowPowerSeconds": {
+          "type": "boolean"
+        }
+      }
+    },
+    "elements": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "oneOf": [
+          {
+            "title": "Time",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "time"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "font": {
+                "enum": [
+                  "barlow-light",
+                  "barlow-medium",
+                  "barlow-bold",
+                  "barlowc-light",
+                  "barlowc-semibold",
+                  "barlowc-bold",
+                  "fira-light",
+                  "saira-semibold",
+                  "bebas",
+                  "anton",
+                  "archivo-black",
+                  "chakra",
+                  "michroma",
+                  "rubik-mono",
+                  "space-mono",
+                  "space-mono-bold",
+                  "plex-mono-light",
+                  "share-tech",
+                  "major-mono",
+                  "dm-serif",
+                  "instrument",
+                  "press-start",
+                  "silkscreen",
+                  "vt323"
+                ],
+                "default": "barlowc-semibold"
+              },
+              "size": {
+                "type": "number",
+                "default": 220
+              },
+              "align": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ],
+                "default": "center"
+              },
+              "case": {
+                "enum": [
+                  "none",
+                  "upper",
+                  "lower"
+                ],
+                "default": "none"
+              },
+              "tracking": {
+                "type": "number",
+                "default": 0
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ffffff"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "show"
+              },
+              "part": {
+                "enum": [
+                  "hm",
+                  "h",
+                  "m",
+                  "s",
+                  "ampm"
+                ],
+                "default": "hm"
+              },
+              "sep": {
+                "type": "string",
+                "default": ":"
+              },
+              "lead": {
+                "type": "boolean",
+                "default": true
+              }
+            }
+          },
+          {
+            "title": "Date",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "date"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "font": {
+                "enum": [
+                  "barlow-light",
+                  "barlow-medium",
+                  "barlow-bold",
+                  "barlowc-light",
+                  "barlowc-semibold",
+                  "barlowc-bold",
+                  "fira-light",
+                  "saira-semibold",
+                  "bebas",
+                  "anton",
+                  "archivo-black",
+                  "chakra",
+                  "michroma",
+                  "rubik-mono",
+                  "space-mono",
+                  "space-mono-bold",
+                  "plex-mono-light",
+                  "share-tech",
+                  "major-mono",
+                  "dm-serif",
+                  "instrument",
+                  "press-start",
+                  "silkscreen",
+                  "vt323"
+                ],
+                "default": "barlowc-semibold"
+              },
+              "size": {
+                "type": "number",
+                "default": 56
+              },
+              "align": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ],
+                "default": "center"
+              },
+              "case": {
+                "enum": [
+                  "none",
+                  "upper",
+                  "lower"
+                ],
+                "default": "upper"
+              },
+              "tracking": {
+                "type": "number",
+                "default": 0
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#9aa0a6"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "dim"
+              },
+              "format": {
+                "type": "string",
+                "default": "ddd d"
+              }
+            }
+          },
+          {
+            "title": "Text",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "text"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "font": {
+                "enum": [
+                  "barlow-light",
+                  "barlow-medium",
+                  "barlow-bold",
+                  "barlowc-light",
+                  "barlowc-semibold",
+                  "barlowc-bold",
+                  "fira-light",
+                  "saira-semibold",
+                  "bebas",
+                  "anton",
+                  "archivo-black",
+                  "chakra",
+                  "michroma",
+                  "rubik-mono",
+                  "space-mono",
+                  "space-mono-bold",
+                  "plex-mono-light",
+                  "share-tech",
+                  "major-mono",
+                  "dm-serif",
+                  "instrument",
+                  "press-start",
+                  "silkscreen",
+                  "vt323"
+                ],
+                "default": "barlowc-semibold"
+              },
+              "size": {
+                "type": "number",
+                "default": 50
+              },
+              "align": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ],
+                "default": "center"
+              },
+              "case": {
+                "enum": [
+                  "none",
+                  "upper",
+                  "lower"
+                ],
+                "default": "none"
+              },
+              "tracking": {
+                "type": "number",
+                "default": 0
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ffffff"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              },
+              "text": {
+                "type": "string",
+                "default": "Hello"
+              }
+            }
+          },
+          {
+            "title": "Data",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "data"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "font": {
+                "enum": [
+                  "barlow-light",
+                  "barlow-medium",
+                  "barlow-bold",
+                  "barlowc-light",
+                  "barlowc-semibold",
+                  "barlowc-bold",
+                  "fira-light",
+                  "saira-semibold",
+                  "bebas",
+                  "anton",
+                  "archivo-black",
+                  "chakra",
+                  "michroma",
+                  "rubik-mono",
+                  "space-mono",
+                  "space-mono-bold",
+                  "plex-mono-light",
+                  "share-tech",
+                  "major-mono",
+                  "dm-serif",
+                  "instrument",
+                  "press-start",
+                  "silkscreen",
+                  "vt323"
+                ],
+                "default": "barlowc-semibold"
+              },
+              "size": {
+                "type": "number",
+                "default": 64
+              },
+              "align": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ],
+                "default": "center"
+              },
+              "case": {
+                "enum": [
+                  "none",
+                  "upper",
+                  "lower"
+                ],
+                "default": "none"
+              },
+              "tracking": {
+                "type": "number",
+                "default": 0
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ffffff"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              },
+              "field": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ],
+                "default": "heartRate"
+              },
+              "fmt": {
+                "enum": [
+                  "plain",
+                  "short",
+                  "commas"
+                ],
+                "default": "plain"
+              },
+              "unit": {
+                "type": "boolean",
+                "default": false
+              },
+              "prefix": {
+                "type": "string",
+                "default": ""
+              },
+              "suffix": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          {
+            "title": "Icon",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "icon"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "size": {
+                "type": "number",
+                "default": 60
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ff5a4e"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              },
+              "icon": {
+                "enum": [
+                  "heart",
+                  "heart-pulse",
+                  "footprints",
+                  "flame",
+                  "trending-up",
+                  "zap",
+                  "battery-medium",
+                  "battery-low",
+                  "battery-full",
+                  "activity",
+                  "sun",
+                  "sunrise",
+                  "sunset",
+                  "moon",
+                  "cloud",
+                  "cloud-sun",
+                  "cloud-rain",
+                  "cloud-snow",
+                  "cloud-lightning",
+                  "cloud-fog",
+                  "wind",
+                  "thermometer",
+                  "droplet",
+                  "bell",
+                  "calendar",
+                  "clock",
+                  "timer",
+                  "mountain",
+                  "mountain-snow",
+                  "route",
+                  "dumbbell",
+                  "trophy",
+                  "medal",
+                  "flag",
+                  "star",
+                  "gauge",
+                  "map-pin",
+                  "audio-waveform",
+                  "snowflake",
+                  "sparkles",
+                  "crown",
+                  "shield",
+                  "leaf",
+                  "anchor",
+                  "rocket",
+                  "target",
+                  "circle-check",
+                  "plane",
+                  "weather"
+                ],
+                "default": "heart"
+              },
+              "weight": {
+                "type": "number",
+                "default": 2
+              },
+              "solid": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          },
+          {
+            "title": "Circle",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "circle"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "r": {
+                "type": "number",
+                "default": 60
+              },
+              "stroke": {
+                "type": "number",
+                "default": 0
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#2a2a2e"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              }
+            }
+          },
+          {
+            "title": "Arc",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "arc"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "r": {
+                "type": "number",
+                "default": 470
+              },
+              "start": {
+                "type": "number",
+                "default": -60
+              },
+              "end": {
+                "type": "number",
+                "default": 60
+              },
+              "width": {
+                "type": "number",
+                "default": 14
+              },
+              "cap": {
+                "enum": [
+                  "round",
+                  "butt"
+                ],
+                "default": "round"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ffffff"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              }
+            }
+          },
+          {
+            "title": "Rectangle",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "rect"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "w": {
+                "type": "number",
+                "default": 300
+              },
+              "h": {
+                "type": "number",
+                "default": 80
+              },
+              "radius": {
+                "type": "number",
+                "default": 16
+              },
+              "stroke": {
+                "type": "number",
+                "default": 0
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#2a2a2e"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              }
+            }
+          },
+          {
+            "title": "Line",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "line"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "x2": {
+                "type": "number",
+                "default": 700
+              },
+              "y2": {
+                "type": "number",
+                "default": 500
+              },
+              "width": {
+                "type": "number",
+                "default": 6
+              },
+              "cap": {
+                "enum": [
+                  "round",
+                  "butt"
+                ],
+                "default": "round"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ffffff"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              }
+            }
+          },
+          {
+            "title": "Goal ring",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "gaugeArc"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "field": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ],
+                "default": "steps"
+              },
+              "r": {
+                "type": "number",
+                "default": 470
+              },
+              "start": {
+                "type": "number",
+                "default": -135
+              },
+              "end": {
+                "type": "number",
+                "default": 135
+              },
+              "width": {
+                "type": "number",
+                "default": 20
+              },
+              "cap": {
+                "enum": [
+                  "round",
+                  "butt"
+                ],
+                "default": "round"
+              },
+              "gap": {
+                "type": "number",
+                "default": 3
+              },
+              "segments": {
+                "type": "number",
+                "default": 1
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#34d27b"
+              },
+              "track": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": "#1c1c1f"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              },
+              "goal": {
+                "type": "number",
+                "description": "Canonical units (meters, minutes, steps…). Omit for the watch goal."
+              }
+            }
+          },
+          {
+            "title": "Goal bar",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "gaugeBar"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "field": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ],
+                "default": "battery"
+              },
+              "w": {
+                "type": "number",
+                "default": 300
+              },
+              "h": {
+                "type": "number",
+                "default": 16
+              },
+              "radius": {
+                "type": "number",
+                "default": 8
+              },
+              "gap": {
+                "type": "number",
+                "default": 6
+              },
+              "segments": {
+                "type": "number",
+                "default": 1
+              },
+              "vertical": {
+                "type": "boolean",
+                "default": false
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#34d27b"
+              },
+              "track": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": "#1c1c1f"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              },
+              "goal": {
+                "type": "number",
+                "description": "Canonical units (meters, minutes, steps…). Omit for the watch goal."
+              }
+            }
+          },
+          {
+            "title": "Goal dots",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "gaugeDots"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "field": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ],
+                "default": "weeklyRun"
+              },
+              "dot": {
+                "type": "number",
+                "default": 18
+              },
+              "spacing": {
+                "type": "number",
+                "default": 54
+              },
+              "shape": {
+                "enum": [
+                  "dot",
+                  "star",
+                  "square"
+                ],
+                "default": "star"
+              },
+              "segments": {
+                "type": "number",
+                "default": 5
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ffd23f"
+              },
+              "track": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": "#2a2a2e"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              },
+              "goal": {
+                "type": "number",
+                "description": "Canonical units (meters, minutes, steps…). Omit for the watch goal."
+              }
+            }
+          },
+          {
+            "title": "Dial ticks",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "ticks"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "r": {
+                "type": "number",
+                "default": 490
+              },
+              "count": {
+                "type": "number",
+                "default": 60
+              },
+              "length": {
+                "type": "number",
+                "default": 20
+              },
+              "width": {
+                "type": "number",
+                "default": 4
+              },
+              "major": {
+                "type": "number",
+                "default": 5
+              },
+              "majorLength": {
+                "type": "number",
+                "default": 50
+              },
+              "majorWidth": {
+                "type": "number",
+                "default": 10
+              },
+              "majorColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ffffff"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#5c5c66"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              }
+            }
+          },
+          {
+            "title": "Analog hands",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "hands"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "style": {
+                "enum": [
+                  "stick",
+                  "baton",
+                  "needle"
+                ],
+                "default": "baton"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ffffff"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "show"
+              },
+              "hourLength": {
+                "type": "number",
+                "default": 260
+              },
+              "hourWidth": {
+                "type": "number",
+                "default": 26
+              },
+              "minuteLength": {
+                "type": "number",
+                "default": 400
+              },
+              "minuteWidth": {
+                "type": "number",
+                "default": 18
+              },
+              "minuteColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ffffff"
+              },
+              "seconds": {
+                "type": "boolean",
+                "default": true
+              },
+              "secondLength": {
+                "type": "number",
+                "default": 430
+              },
+              "secondWidth": {
+                "type": "number",
+                "default": 5
+              },
+              "secondColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ff5a4e"
+              },
+              "center": {
+                "type": "number",
+                "default": 18
+              },
+              "centerColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ff5a4e"
+              }
+            }
+          },
+          {
+            "title": "Image",
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "image"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "when",
+                    "color"
+                  ],
+                  "properties": {
+                    "when": {
+                      "enum": [
+                        "below",
+                        "above",
+                        "goal"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  }
+                }
+              },
+              "ruleField": {
+                "enum": [
+                  "heartRate",
+                  "restingHR",
+                  "bodyBattery",
+                  "stress",
+                  "pulseOx",
+                  "respiration",
+                  "steps",
+                  "calories",
+                  "floors",
+                  "activeMinutes",
+                  "distance",
+                  "weeklyRun",
+                  "weeklyBike",
+                  "vo2max",
+                  "recoveryTime",
+                  "trainingStatus",
+                  "race5k",
+                  "race10k",
+                  "raceHalf",
+                  "raceMarathon",
+                  "temperature",
+                  "weather",
+                  "highLow",
+                  "sunrise",
+                  "sunset",
+                  "nextSun",
+                  "battery",
+                  "batteryDays",
+                  "notifications",
+                  "nextEvent",
+                  "altitude",
+                  "pressure",
+                  "solar"
+                ]
+              },
+              "w": {
+                "type": "number",
+                "default": 300
+              },
+              "h": {
+                "type": "number",
+                "default": 300
+              },
+              "src": {
+                "type": "string",
+                "default": ""
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "default": "#ffffff"
+              },
+              "aod": {
+                "enum": [
+                  "hide",
+                  "show",
+                  "dim"
+                ],
+                "default": "hide"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "v": 1, "name": "Aviator", "author": "Dialed", "description": "A pilot's dial: 60 marks, needle hands, sunrise and sunset.",
+  "bg": { "color": "#000000" },
+  "settings": { "hour12": "system", "units": "system", "aodShift": true, "aodGrid": false, "lowPowerSeconds": true },
+  "elements": [
+    { "type": "ticks", "x": 500, "y": 500, "r": 490, "count": 60, "length": 30, "width": 6, "major": 5, "majorLength": 70, "majorWidth": 16, "majorColor": "#ffffff", "color": "#aaaaaa", "aod": "hide" },
+    { "type": "icon", "x": 500, "y": 110, "icon": "star", "size": 56, "weight": 2, "solid": true, "color": "#ffaa00", "aod": "hide" },
+    { "type": "text", "x": 500, "y": 280, "text": "FLIEGER", "font": "michroma", "size": 32, "tracking": 10, "color": "#aaaaaa", "aod": "hide" },
+    { "type": "icon", "x": 330, "y": 660, "icon": "sunrise", "size": 48, "color": "#ffaa00", "aod": "hide" },
+    { "type": "data", "x": 330, "y": 722, "field": "sunrise", "font": "barlowc-semibold", "size": 44, "color": "#ffffff", "aod": "hide" },
+    { "type": "icon", "x": 670, "y": 660, "icon": "sunset", "size": 48, "color": "#ff5500", "aod": "hide" },
+    { "type": "data", "x": 670, "y": 722, "field": "sunset", "font": "barlowc-semibold", "size": 44, "color": "#ffffff", "aod": "hide" },
+    { "type": "date", "x": 500, "y": 760, "format": "dd", "font": "barlowc-bold", "size": 56, "color": "#ffffff", "aod": "hide" },
+    { "type": "hands", "x": 500, "y": 500, "style": "needle", "hourLength": 280, "hourWidth": 36, "minuteLength": 420, "minuteWidth": 26, "color": "#ffffff", "minuteColor": "#ffffff", "seconds": true, "secondLength": 450, "secondWidth": 6, "secondColor": "#ffaa00", "center": 22, "centerColor": "#ffaa00", "aod": "dim" }
+  ]
+}

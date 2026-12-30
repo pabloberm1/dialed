@@ -1,0 +1,60 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Generated docs are up to date
+        run: npm run gen:schema && git diff --exit-code -- docs/ai.md public/llms.txt public/schema.json
+
+  # Dialed Helper (helper/): unit tests, including the security checks and a fake SDK and watch.
+  helper:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: helper/go.mod, cache-dependency-path: helper/go.sum }
+      - run: brew install libusb pkgconf
+      - run: go vet ./... && go test -race ./...
+        working-directory: helper
+      - name: Windows build compiles
+        run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -o /dev/null .
+        working-directory: helper
+
+  # Compiles every template with Garmin's real compiler. Garmin's SDK license doesn't allow
+  # redistributing it, so this job only runs when a maintainer provides a way to fetch it:
+  # set the CIQ_SDK_URL secret (a private link to a connectiq-sdk-lin zip plus devices) and
+  # CIQ_DEV_KEY (base64 of a throwaway developer key). Locally: npm run verify:faces.
+  faces:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'push' }}
+    env:
+      CIQ_SDK_URL: ${{ secrets.CIQ_SDK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.CIQ_SDK_URL != ''
+      - uses: actions/setup-node@v4
+        if: env.CIQ_SDK_URL != ''
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        if: env.CIQ_SDK_URL != ''
+        with: { distribution: temurin, java-version: 21 }
+      - name: Fetch Connect IQ SDK
+        if: env.CIQ_SDK_URL != ''
+        run: |
+          mkdir -p ~/.Garmin/ConnectIQ
+          curl -fsSL "$CIQ_SDK_URL" -o /tmp/ciq.zip
+          unzip -q /tmp/ciq.zip -d ~/.Garmin/ConnectIQ
+          echo "${{ secrets.CIQ_DEV_KEY }}" | base64 -d > /tmp/key.der
+      - if: env.CIQ_SDK_URL != ''
+        run: npm ci && DIALED_KEY=/tmp/key.der npm run verify:faces -- --devices fr265,fr255,fenix7,venu3

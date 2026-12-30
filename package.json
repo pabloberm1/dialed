@@ -1,0 +1,58 @@
+{
+  "name": "dialed",
+  "version": "0.1.0",
+  "description": "Free, open-source Garmin watch face maker: design in your browser, install on your watch.",
+  "license": "MIT",
+  "author": "Pablo Bermudez-Canete",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "export:face": "tsx scripts/export-face.ts",
+    "verify:faces": "tsx scripts/verify-faces.ts",
+    "gen:schema": "tsx scripts/gen-schema.ts",
+    "gen:assets": "tsx scripts/gen-assets.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "lucide-static": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "homepage": "https://pabloberm1.github.io/dialed/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pabloberm1/dialed.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pabloberm1/dialed/issues"
+  },
+  "keywords": [
+    "garmin",
+    "watch-face",
+    "connect-iq",
+    "monkey-c",
+    "forerunner",
+    "fenix",
+    "garmin-watch-face",
+    "watch-face-maker"
+  ]
+}

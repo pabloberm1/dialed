@@ -1,0 +1,10 @@
+{
+  "v": 1, "name": "Minimal", "author": "Dialed", "description": "Just the time, thin and large. A hairline battery arc. Nothing else.",
+  "bg": { "color": "#000000" },
+  "settings": { "hour12": "system", "units": "system", "aodShift": true, "aodGrid": false, "lowPowerSeconds": false },
+  "elements": [
+    { "type": "gaugeArc", "x": 500, "y": 500, "field": "battery", "r": 482, "start": 150, "end": 210, "width": 6, "cap": "round", "color": "#aaaaaa", "track": "#1c1c1f", "segments": 1, "gap": 2, "aod": "hide", "rules": [{ "when": "below", "value": 20, "color": "#ff5555" }] },
+    { "type": "time", "x": 500, "y": 500, "part": "hm", "sep": ":", "lead": false, "font": "barlow-light", "size": 270, "color": "#ffffff", "aod": "show" },
+    { "type": "date", "x": 500, "y": 680, "format": "dddd d", "font": "barlow-medium", "size": 46, "case": "upper", "tracking": 12, "color": "#555555", "aod": "dim" }
+  ]
+}

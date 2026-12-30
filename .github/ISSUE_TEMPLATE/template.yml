@@ -1,0 +1,32 @@
+name: Gallery template
+description: Suggest your face for the template gallery (a pull request is even better)
+title: "Template: "
+labels: [template]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Design link
+      description: In Dialed, Share > Copy link.
+    validations: { required: true }
+  - type: input
+    id: author
+    attributes:
+      label: Credit as
+  - type: input
+    id: tested
+    attributes:
+      label: Tested on
+      placeholder: Forerunner 265 / simulator only
+  - type: textarea
+    id: about
+    attributes:
+      label: About it
+      description: What it's for, and a screenshot (Share > Download image).
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: Any images or logos in it are mine or free to share, and I'm OK with the design being MIT licensed.
+          required: true

@@ -1,0 +1,97 @@
+name: Dialed Helper release
+# Builds Dialed Helper for Mac (universal) and Windows and attaches them to a GitHub Release.
+# Runs when a release is published (tag helper-v0.1.0 or v0.1.0), or by hand.
+# Mac signing and notarization run only when these secrets exist (see docs/helper.md):
+#   MACOS_CERT_P12 (base64 Developer ID Application .p12), MACOS_CERT_PASSWORD,
+#   MACOS_DEVELOPER_ID ("Developer ID Application: Name (TEAMID)"),
+#   APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD (app-specific password, for notarytool).
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version: { description: 'Version (e.g. 0.1.0)', required: true }
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: helper/go.mod, cache-dependency-path: helper/go.sum }
+      - run: brew install libusb pkgconf
+      - run: go vet ./... && go test -race ./...
+        working-directory: helper
+
+  mac:
+    needs: test
+    runs-on: macos-14
+    env:
+      # Job-level so steps can test for them (a step's own env isn't visible to its `if`).
+      MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: helper/go.mod, cache-dependency-path: helper/go.sum }
+      - run: brew install pkgconf autoconf automake libtool
+      - name: Version
+        id: v
+        run: |
+          v="${{ github.event.inputs.version }}"
+          [ -z "$v" ] && v="${GITHUB_REF_NAME#helper-}" && v="${v#v}"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Import signing certificate
+        if: env.MACOS_CERT_P12 != ''
+        env:
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+        run: |
+          echo "$MACOS_CERT_P12" | base64 --decode > cert.p12
+          security create-keychain -p ci build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p ci build.keychain
+          security import cert.p12 -k build.keychain -P "$MACOS_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci build.keychain
+          rm cert.p12
+      - name: Notary credentials
+        if: env.APPLE_ID != ''
+        run: xcrun notarytool store-credentials dialed --apple-id "${{ secrets.APPLE_ID }}" --team-id "${{ secrets.APPLE_TEAM_ID }}" --password "${{ secrets.APPLE_APP_PASSWORD }}"
+      - name: Build
+        env:
+          DEVELOPER_ID: ${{ secrets.MACOS_DEVELOPER_ID }}
+          NOTARY_PROFILE: ${{ env.APPLE_ID != '' && 'dialed' || '' }}
+        run: helper/scripts/build-mac.sh "${{ steps.v.outputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: mac, path: helper/dist/Dialed-Helper-mac.zip }
+
+  windows:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: helper/go.mod, cache-dependency-path: helper/go.sum }
+      - name: Build
+        run: |
+          v="${{ github.event.inputs.version }}"; [ -z "$v" ] && v="${GITHUB_REF_NAME#helper-}" && v="${v#v}"
+          helper/scripts/build-windows.sh "$v"
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: helper/dist/Dialed-Helper-windows.zip }
+
+  attach:
+    needs: [mac, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          [ "${{ github.event_name }}" = workflow_dispatch ] && tag="helper-v${{ github.event.inputs.version }}" && \
+            (gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$tag" -R "$GITHUB_REPOSITORY" --title "Dialed Helper ${{ github.event.inputs.version }}" --notes "Dialed Helper: one-click install from Dialed. See docs/helper.md.")
+          gh release upload "$tag" out/Dialed-Helper-mac.zip out/Dialed-Helper-windows.zip --clobber -R "$GITHUB_REPOSITORY"

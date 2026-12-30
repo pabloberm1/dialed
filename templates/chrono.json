@@ -1,0 +1,236 @@
+{
+  "v": 1,
+  "name": "Chrono",
+  "author": "Dialed",
+  "description": "A chronograph with three live subdials: battery, Body Battery and steps.",
+  "bg": {
+    "color": "#000000"
+  },
+  "settings": {
+    "hour12": "system",
+    "units": "system",
+    "aodShift": true,
+    "aodGrid": false,
+    "lowPowerSeconds": false
+  },
+  "elements": [
+    {
+      "type": "ticks",
+      "x": 500,
+      "y": 500,
+      "r": 490,
+      "count": 60,
+      "length": 18,
+      "width": 4,
+      "major": 5,
+      "majorLength": 44,
+      "majorWidth": 10,
+      "majorColor": "#ffffff",
+      "color": "#555555",
+      "aod": "hide"
+    },
+    {
+      "type": "circle",
+      "x": 300,
+      "y": 500,
+      "r": 118,
+      "stroke": 0,
+      "color": "#1c1c1f",
+      "aod": "hide"
+    },
+    {
+      "type": "gaugeArc",
+      "x": 300,
+      "y": 500,
+      "field": "battery",
+      "r": 104,
+      "start": 0,
+      "end": 360,
+      "width": 14,
+      "cap": "round",
+      "color": "#55ff55",
+      "track": "#333333",
+      "segments": 1,
+      "gap": 3,
+      "aod": "hide",
+      "rules": [
+        {
+          "when": "below",
+          "value": 20,
+          "color": "#ff5555"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 300,
+      "y": 460,
+      "text": "BATT",
+      "font": "barlowc-semibold",
+      "size": 28,
+      "tracking": 4,
+      "color": "#aaaaaa",
+      "aod": "hide"
+    },
+    {
+      "type": "data",
+      "x": 300,
+      "y": 512,
+      "field": "battery",
+      "fmt": "short",
+      "font": "barlowc-semibold",
+      "size": 64,
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "circle",
+      "x": 700,
+      "y": 500,
+      "r": 118,
+      "stroke": 0,
+      "color": "#1c1c1f",
+      "aod": "hide"
+    },
+    {
+      "type": "gaugeArc",
+      "x": 700,
+      "y": 500,
+      "field": "bodyBattery",
+      "r": 104,
+      "start": 0,
+      "end": 360,
+      "width": 14,
+      "cap": "round",
+      "color": "#55ffff",
+      "track": "#333333",
+      "segments": 1,
+      "gap": 3,
+      "aod": "hide",
+      "rules": [
+        {
+          "when": "below",
+          "value": 25,
+          "color": "#ff5555"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 700,
+      "y": 460,
+      "text": "BODY",
+      "font": "barlowc-semibold",
+      "size": 28,
+      "tracking": 4,
+      "color": "#aaaaaa",
+      "aod": "hide"
+    },
+    {
+      "type": "data",
+      "x": 700,
+      "y": 512,
+      "field": "bodyBattery",
+      "fmt": "short",
+      "font": "barlowc-semibold",
+      "size": 64,
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "circle",
+      "x": 500,
+      "y": 710,
+      "r": 118,
+      "stroke": 0,
+      "color": "#1c1c1f",
+      "aod": "hide"
+    },
+    {
+      "type": "gaugeArc",
+      "x": 500,
+      "y": 710,
+      "field": "steps",
+      "r": 104,
+      "start": 0,
+      "end": 360,
+      "width": 14,
+      "cap": "round",
+      "color": "#ffaa00",
+      "track": "#333333",
+      "segments": 1,
+      "gap": 3,
+      "aod": "hide",
+      "rules": [
+        {
+          "when": "goal",
+          "color": "#ffff00"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 500,
+      "y": 670,
+      "text": "STEPS",
+      "font": "barlowc-semibold",
+      "size": 28,
+      "tracking": 4,
+      "color": "#aaaaaa",
+      "aod": "hide"
+    },
+    {
+      "type": "data",
+      "x": 500,
+      "y": 722,
+      "field": "steps",
+      "fmt": "short",
+      "font": "barlowc-semibold",
+      "size": 64,
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "x": 500,
+      "y": 250,
+      "text": "CHRONO",
+      "font": "michroma",
+      "size": 34,
+      "tracking": 10,
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "date",
+      "x": 500,
+      "y": 310,
+      "format": "ddd d",
+      "font": "barlowc-semibold",
+      "size": 38,
+      "case": "upper",
+      "tracking": 6,
+      "color": "#ffaa00",
+      "aod": "hide"
+    },
+    {
+      "type": "hands",
+      "x": 500,
+      "y": 500,
+      "style": "stick",
+      "hourLength": 250,
+      "hourWidth": 24,
+      "minuteLength": 400,
+      "minuteWidth": 16,
+      "color": "#ffffff",
+      "minuteColor": "#ffffff",
+      "seconds": true,
+      "secondLength": 450,
+      "secondWidth": 5,
+      "secondColor": "#ffaa00",
+      "center": 16,
+      "centerColor": "#ffaa00",
+      "aod": "dim"
+    }
+  ]
+}

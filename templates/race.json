@@ -1,0 +1,17 @@
+{
+  "v": 1, "name": "Race Day", "author": "Dialed", "description": "Marathon block: race predictor, VO2 max, recovery time and weekly distance against your target.",
+  "bg": { "color": "#000000" },
+  "settings": { "hour12": "system", "units": "system", "aodShift": true, "aodGrid": false, "lowPowerSeconds": false },
+  "elements": [
+    { "type": "gaugeArc", "name": "Weekly run", "x": 500, "y": 500, "field": "weeklyRun", "goal": 60000, "r": 470, "start": -120, "end": 120, "width": 26, "cap": "butt", "color": "#00aaff", "track": "#00152a", "segments": 7, "gap": 3, "aod": "hide", "rules": [{ "when": "goal", "color": "#55ff55" }] },
+    { "type": "data", "x": 500, "y": 140, "field": "weeklyRun", "unit": true, "font": "chakra", "size": 40, "case": "upper", "color": "#00aaff", "aod": "hide" },
+    { "type": "time", "x": 500, "y": 370, "part": "hm", "sep": ":", "lead": true, "font": "chakra", "size": 210, "color": "#ffffff", "aod": "show" },
+    { "type": "text", "x": 500, "y": 520, "text": "MARATHON", "font": "chakra", "size": 30, "tracking": 10, "color": "#555555", "aod": "hide" },
+    { "type": "data", "x": 500, "y": 585, "field": "raceMarathon", "font": "chakra", "size": 80, "color": "#ffffff", "aod": "hide" },
+    { "type": "text", "x": 340, "y": 700, "text": "VO2", "font": "chakra", "size": 30, "tracking": 6, "color": "#555555", "aod": "hide" },
+    { "type": "data", "x": 340, "y": 760, "field": "vo2max", "font": "chakra", "size": 64, "color": "#55ff55", "aod": "hide" },
+    { "type": "text", "x": 660, "y": 700, "text": "RECOVERY", "font": "chakra", "size": 30, "tracking": 6, "color": "#555555", "aod": "hide" },
+    { "type": "data", "x": 660, "y": 760, "field": "recoveryTime", "unit": true, "font": "chakra", "size": 64, "color": "#ffffff", "aod": "hide", "rules": [{ "when": "above", "value": 36, "color": "#ffaa00" }] },
+    { "type": "date", "x": 500, "y": 880, "format": "ddd d mmm", "font": "chakra", "size": 34, "case": "upper", "color": "#aaaaaa", "aod": "dim" }
+  ]
+}

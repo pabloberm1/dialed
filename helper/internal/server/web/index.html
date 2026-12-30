@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialed Helper</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.svg" width="36" height="36" alt="">
+    <div class="grow">
+      <h1>Dialed Helper</h1>
+      <p class="sub" id="summary">Starting…</p>
+    </div>
+    <span class="ver" id="version"></span>
+  </header>
+
+  <!-- Opened by Dialed in Safari (which can't call the helper directly): the face comes here. -->
+  <section class="card hero" id="handoff" hidden>
+    <div class="ring" id="handoff-ring"><span></span></div>
+    <div class="grow">
+      <h2 id="handoff-title">Waiting for Dialed…</h2>
+      <p id="handoff-text">Keep the Dialed tab open; it's sending your face.</p>
+      <ol class="steps" id="handoff-steps"></ol>
+      <div class="actions" id="handoff-actions"></div>
+    </div>
+  </section>
+
+  <section class="card" id="pending" hidden>
+    <h2>Allow a site to install faces?</h2>
+    <div id="pending-list"></div>
+  </section>
+
+  <section class="card" id="watch-card">
+    <div class="watch-row">
+      <div class="watch-ico" aria-hidden="true"></div>
+      <div class="grow">
+        <h2 id="watch-title">No watch plugged in</h2>
+        <p id="watch-text">Plug your watch in with its Garmin cable.</p>
+      </div>
+      <button class="btn" id="watch-refresh">Check again</button>
+    </div>
+  </section>
+
+  <section class="card" id="setup-card">
+    <h2>Setup</h2>
+    <p class="note" id="setup-note">Once, about 5 minutes. Dialed Helper does each step it can by itself.</p>
+    <ol class="checklist" id="checklist"></ol>
+    <div id="license" class="license" hidden>
+      <label><input type="checkbox" id="license-box"> I accept Garmin's <a href="#" id="license-link">Connect IQ SDK license</a>. Garmin's compiler is free; the helper downloads it from Garmin for you.</label>
+    </div>
+    <div id="device-guide" class="guide" hidden>
+      <h3>One step with your Garmin account</h3>
+      <p>Garmin only hands out watch files to signed-in developers, so this part happens in Garmin's own app:</p>
+      <ol>
+        <li><strong>Sign in</strong> with your Garmin account (the one you use in Garmin Connect).</li>
+        <li>Click <strong>Next</strong> until the welcome steps are done (the defaults are fine).</li>
+        <li>Open <strong>Devices</strong>, find <strong id="guide-device">your watch</strong> and click its download arrow.</li>
+      </ol>
+      <p class="note">Dialed Helper notices the download by itself. You won't need to do this again.</p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="setup-go">Set up</button>
+      <button class="btn" id="sdkm-go" hidden>Open Garmin's SDK Manager</button>
+    </div>
+  </section>
+
+  <section class="card" id="sites-card">
+    <h2>Sites that can install faces</h2>
+    <div id="sites"></div>
+  </section>
+
+  <section class="card">
+    <h2>Settings</h2>
+    <label class="switch-row"><span class="grow">Open Dialed Helper when you log in<br><span class="note">Off by default. Otherwise, open it when you want to install a face.</span></span>
+      <input type="checkbox" id="autostart" role="switch"></label>
+    <div class="actions"><button class="btn small" id="open-data">Show the helper's folder</button><button class="btn small" id="open-dialed">Open Dialed</button></div>
+  </section>
+
+  <footer>Dialed Helper runs only on this computer and talks only to sites you allow. <a href="https://github.com/pabloberm1/dialed/blob/main/docs/helper.md" target="_blank" rel="noreferrer">How it works</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

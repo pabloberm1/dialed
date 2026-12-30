@@ -1,0 +1,26 @@
+name: Bug report
+description: Something in Dialed or an exported face doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, what you saw. Screenshots help a lot.
+    validations: { required: true }
+  - type: input
+    id: watch
+    attributes:
+      label: Watch and firmware
+      placeholder: Forerunner 265, firmware 22.xx (or "simulator")
+  - type: input
+    id: link
+    attributes:
+      label: Design link
+      description: Share > Copy link, so we can open your exact face.
+  - type: textarea
+    id: build
+    attributes:
+      label: Build output
+      description: If ./build.sh failed, paste what it printed.
+      render: text

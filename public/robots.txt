@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pabloberm1.github.io/dialed/sitemap.xml

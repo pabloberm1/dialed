@@ -1,0 +1,80 @@
+:root {
+  color-scheme: dark;
+  --bg: #06080c; --card: #0e131b; --fill: rgba(130,150,185,.13); --fill-2: rgba(130,150,185,.2);
+  --sep: rgba(150,172,210,.13); --label: #f3f6fb; --label-2: #a3adbd; --label-3: #8691a3;
+  --accent: #d4ff3a; --accent-ink: #0b0f02; --accent-text: #d4ff3a; --accent-soft: rgba(212,255,58,.13);
+  --good: #2fd16f; --warn: #ff9a1f; --bad: #ff4438; --track: rgba(150,172,210,.2);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #eceef2; --card: #fff; --fill: rgba(116,120,132,.12); --fill-2: rgba(116,120,132,.18);
+    --sep: rgba(20,24,34,.1); --label: #101318; --label-2: #474d59; --label-3: #575d69;
+    --accent: #c8f02c; --accent-ink: #12180a; --accent-text: #4a7300; --accent-soft: rgba(124,178,0,.14);
+    --good: #1a9a4c; --warn: #d97400; --bad: #e0302a; --track: rgba(20,24,34,.1);
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--label); font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 640px; margin: 0 auto; padding: 28px 20px 40px; display: grid; gap: 14px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+h2 { font-size: 15px; margin: 0 0 4px; }
+h3 { font-size: 14px; margin: 0 0 4px; }
+p { margin: 0 0 6px; color: var(--label-2); }
+.sub { margin: 0; color: var(--label-2); }
+.ver { color: var(--label-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.grow { flex: 1; min-width: 0; }
+.note { color: var(--label-3); font-size: 13px; }
+.card { background: var(--card); border-radius: 14px; padding: 16px 18px; box-shadow: 0 0 0 .5px var(--sep); }
+.hero { display: flex; gap: 16px; align-items: flex-start; box-shadow: 0 0 0 1px var(--accent-soft), 0 0 0 .5px var(--sep); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.btn { font: inherit; font-weight: 500; border: 0; border-radius: 9px; padding: 7px 14px; background: var(--fill); color: var(--label); cursor: pointer; }
+.btn:hover { background: var(--fill-2); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.05); }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent-text); }
+.checklist, .steps { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
+.checklist li, .steps li { display: flex; gap: 10px; align-items: center; padding: 7px 0; border-top: .5px solid var(--sep); }
+.checklist li:first-child, .steps li:first-child { border-top: 0; }
+.dot { width: 20px; height: 20px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--fill); color: var(--label-3); }
+.dot.done, .dot.skipped { background: var(--good); color: #fff; }
+.dot.running { background: transparent; border: 2.5px solid var(--track); border-top-color: var(--accent-text); animation: spin .9s linear infinite; }
+.dot.failed { background: var(--bad); color: #fff; }
+.dot.needs_user { background: var(--warn); color: #fff; }
+.li-text { flex: 1; min-width: 0; }
+.li-detail { color: var(--label-3); font-size: 12.5px; }
+.bar { height: 4px; border-radius: 2px; background: var(--track); margin-top: 5px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent-text); width: 0; transition: width .3s; }
+.license { margin-top: 12px; padding: 10px 12px; background: var(--fill); border-radius: 10px; color: var(--label-2); }
+.license input { margin-right: 6px; accent-color: var(--accent); }
+.guide { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); }
+.guide ol { margin: 6px 0 8px; padding-left: 20px; color: var(--label); }
+.guide li { margin: 3px 0; }
+.watch-row { display: flex; gap: 14px; align-items: center; }
+.watch-ico { width: 44px; height: 44px; border-radius: 50%; flex: none; background: radial-gradient(circle at 50% 50%, #000 0 55%, #2a2f38 56% 70%, #15181d 71%); box-shadow: 0 0 0 .5px var(--sep); position: relative; }
+.watch-ico.on::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 2.5px var(--card); }
+.watch-ico.warn::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2.5px var(--card); }
+.site { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: .5px solid var(--sep); }
+.site:first-child { border-top: 0; }
+.pend { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.code { font: 600 20px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .12em; padding: 6px 10px; border-radius: 8px; background: var(--fill); }
+.switch-row { display: flex; gap: 12px; align-items: center; margin-top: 6px; cursor: pointer; }
+.switch-row input { appearance: none; width: 38px; height: 22px; border-radius: 11px; background: var(--fill-2); position: relative; cursor: pointer; transition: background .2s; flex: none; }
+.switch-row input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+.switch-row input:checked { background: var(--good); }
+.switch-row input:checked::after { transform: translateX(16px); }
+.ring { width: 46px; height: 46px; border-radius: 50%; flex: none; border: 5px solid var(--track); display: grid; place-items: center; }
+.ring.spin { border-top-color: var(--accent-text); animation: spin 1s linear infinite; }
+.ring.ok { border-color: var(--good); }
+.ring.ok span::before { content: "✓"; color: var(--good); font-weight: 800; font-size: 18px; }
+.ring.bad { border-color: var(--bad); }
+.ring.bad span::before { content: "!"; color: var(--bad); font-weight: 800; font-size: 18px; }
+.log { white-space: pre-wrap; font: 11.5px/1.4 ui-monospace, Menlo, monospace; color: var(--label-3); max-height: 160px; overflow: auto; background: var(--fill); padding: 8px; border-radius: 8px; margin-top: 8px; }
+footer { color: var(--label-3); font-size: 12.5px; text-align: center; margin-top: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dot.running, .ring.spin { animation-duration: 3s; } }

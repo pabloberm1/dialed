@@ -1,0 +1,14 @@
+{
+  "v": 1, "name": "Pixel", "author": "Dialed", "description": "Retro terminal: green phosphor, pixel type and a blocky battery bar.",
+  "bg": { "color": "#000000" },
+  "settings": { "hour12": "system", "units": "system", "aodShift": true, "aodGrid": false, "lowPowerSeconds": false },
+  "elements": [
+    { "type": "text", "x": 180, "y": 270, "text": "> DIALED_OS", "align": "left", "font": "press-start", "size": 32, "color": "#00aa00", "aod": "hide" },
+    { "type": "time", "x": 500, "y": 450, "part": "hm", "sep": ":", "lead": true, "font": "press-start", "size": 130, "color": "#55ff55", "aod": "show" },
+    { "type": "date", "x": 180, "y": 600, "format": "ddd dd.mm", "align": "left", "font": "vt323", "size": 70, "case": "upper", "color": "#55ff55", "aod": "dim" },
+    { "type": "data", "x": 180, "y": 670, "field": "heartRate", "prefix": "HR  ", "align": "left", "font": "vt323", "size": 70, "color": "#55ff55", "aod": "hide" },
+    { "type": "data", "x": 520, "y": 670, "field": "steps", "prefix": "ST ", "align": "left", "font": "vt323", "size": 70, "color": "#55ff55", "aod": "hide" },
+    { "type": "gaugeBar", "x": 500, "y": 770, "field": "battery", "w": 620, "h": 40, "radius": 0, "gap": 10, "segments": 10, "vertical": false, "color": "#55ff55", "track": "#003300", "aod": "hide", "rules": [{ "when": "below", "value": 20, "color": "#ff5555" }] },
+    { "type": "data", "x": 500, "y": 850, "field": "battery", "unit": true, "prefix": "PWR ", "font": "vt323", "size": 56, "color": "#00aa00", "aod": "hide" }
+  ]
+}

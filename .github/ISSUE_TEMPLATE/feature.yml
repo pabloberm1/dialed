@@ -1,0 +1,10 @@
+name: Idea
+description: Something you wish Dialed could do
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to make?
+      description: Describe the face or the workflow. Links to faces you like are welcome.
+    validations: { required: true }

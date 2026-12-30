@@ -1,0 +1,12 @@
+{
+  "v": 1, "name": "Editorial", "author": "Dialed", "description": "A magazine cover for your wrist: serif time, small caps date, warm paper white.",
+  "bg": { "color": "#000000" },
+  "settings": { "hour12": "12", "units": "system", "aodShift": true, "aodGrid": false, "lowPowerSeconds": false },
+  "elements": [
+    { "type": "date", "x": 500, "y": 250, "format": "dddd", "font": "instrument", "size": 80, "color": "#ffffaa", "aod": "dim" },
+    { "type": "time", "x": 500, "y": 490, "part": "hm", "sep": ":", "lead": false, "font": "instrument", "size": 330, "color": "#ffffff", "aod": "show" },
+    { "type": "line", "x": 400, "y": 660, "x2": 600, "y2": 660, "width": 3, "cap": "butt", "color": "#555555", "aod": "hide" },
+    { "type": "date", "x": 500, "y": 720, "format": "mmmm d", "font": "barlow-medium", "size": 38, "case": "upper", "tracking": 12, "color": "#aaaaaa", "aod": "hide" },
+    { "type": "data", "x": 500, "y": 800, "field": "temperature", "unit": true, "font": "instrument", "size": 56, "color": "#ffffaa", "aod": "hide" }
+  ]
+}

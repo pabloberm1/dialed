@@ -1,0 +1,98 @@
+{
+  "v": 1,
+  "name": "Split",
+  "author": "Dialed",
+  "description": "Two-tone, poster style: hours on black, minutes on orange.",
+  "bg": {
+    "color": "#000000"
+  },
+  "settings": {
+    "hour12": "system",
+    "units": "system",
+    "aodShift": true,
+    "aodGrid": false,
+    "lowPowerSeconds": false
+  },
+  "elements": [
+    {
+      "type": "rect",
+      "x": 750,
+      "y": 500,
+      "w": 500,
+      "h": 1000,
+      "radius": 0,
+      "stroke": 0,
+      "color": "#ff5500",
+      "aod": "hide"
+    },
+    {
+      "type": "time",
+      "x": 470,
+      "y": 380,
+      "part": "h",
+      "lead": true,
+      "font": "archivo-black",
+      "size": 260,
+      "align": "right",
+      "color": "#ffffff",
+      "aod": "show"
+    },
+    {
+      "type": "time",
+      "x": 530,
+      "y": 620,
+      "part": "m",
+      "font": "archivo-black",
+      "size": 260,
+      "align": "left",
+      "color": "#ffffff",
+      "aod": "show"
+    },
+    {
+      "type": "date",
+      "x": 470,
+      "y": 600,
+      "format": "ddd",
+      "font": "barlow-bold",
+      "size": 50,
+      "case": "upper",
+      "align": "right",
+      "color": "#aaaaaa",
+      "aod": "hide"
+    },
+    {
+      "type": "date",
+      "x": 470,
+      "y": 660,
+      "format": "d mmm",
+      "font": "barlow-bold",
+      "size": 50,
+      "case": "upper",
+      "align": "right",
+      "color": "#555555",
+      "aod": "hide"
+    },
+    {
+      "type": "data",
+      "x": 530,
+      "y": 400,
+      "field": "heartRate",
+      "font": "barlow-bold",
+      "size": 64,
+      "align": "left",
+      "color": "#000000",
+      "aod": "hide"
+    },
+    {
+      "type": "text",
+      "x": 530,
+      "y": 330,
+      "text": "BPM",
+      "font": "barlow-bold",
+      "size": 34,
+      "align": "left",
+      "color": "#000000",
+      "aod": "hide"
+    }
+  ]
+}

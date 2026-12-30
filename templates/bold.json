@@ -1,0 +1,11 @@
+{
+  "v": 1, "name": "Bold", "author": "Dialed", "description": "Huge stacked hours and minutes in two colors.",
+  "bg": { "color": "#000000" },
+  "settings": { "hour12": "system", "units": "system", "aodShift": true, "aodGrid": true, "lowPowerSeconds": false },
+  "elements": [
+    { "type": "time", "x": 500, "y": 330, "part": "h", "lead": true, "font": "anton", "size": 400, "color": "#ffffff", "aod": "show" },
+    { "type": "time", "x": 500, "y": 680, "part": "m", "font": "anton", "size": 400, "color": "#ffaa00", "aod": "show" },
+    { "type": "date", "x": 860, "y": 500, "format": "ddd", "font": "barlowc-bold", "size": 50, "case": "upper", "align": "right", "color": "#aaaaaa", "aod": "hide" },
+    { "type": "date", "x": 140, "y": 500, "format": "d", "font": "barlowc-bold", "size": 50, "align": "left", "color": "#aaaaaa", "aod": "hide" }
+  ]
+}

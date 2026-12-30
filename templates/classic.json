@@ -1,0 +1,17 @@
+{
+  "v": 1, "name": "Classic", "author": "Dialed", "description": "An analog dial with serif numerals, baton hands and a date window.",
+  "bg": { "color": "#000000" },
+  "settings": { "hour12": "system", "units": "system", "aodShift": true, "aodGrid": false, "lowPowerSeconds": false },
+  "elements": [
+    { "type": "ticks", "x": 500, "y": 500, "r": 488, "count": 60, "length": 22, "width": 5, "major": 5, "majorLength": 60, "majorWidth": 14, "majorColor": "#ffffff", "color": "#555555", "aod": "hide" },
+    { "type": "text", "x": 500, "y": 140, "text": "12", "font": "dm-serif", "size": 120, "color": "#ffffff", "aod": "hide" },
+    { "type": "text", "x": 860, "y": 500, "text": "3", "font": "dm-serif", "size": 120, "color": "#ffffff", "aod": "hide" },
+    { "type": "text", "x": 500, "y": 860, "text": "6", "font": "dm-serif", "size": 120, "color": "#ffffff", "aod": "hide" },
+    { "type": "text", "x": 140, "y": 500, "text": "9", "font": "dm-serif", "size": 120, "color": "#ffffff", "aod": "hide" },
+    { "type": "text", "x": 500, "y": 300, "text": "DIALED", "font": "michroma", "size": 30, "tracking": 8, "color": "#aaaaaa", "aod": "hide" },
+    { "type": "rect", "x": 700, "y": 500, "w": 96, "h": 72, "radius": 8, "stroke": 3, "color": "#555555", "aod": "hide" },
+    { "type": "date", "x": 700, "y": 500, "format": "d", "font": "barlow-medium", "size": 52, "color": "#ffffff", "aod": "hide" },
+    { "type": "data", "x": 500, "y": 720, "field": "heartRate", "font": "barlow-medium", "size": 44, "unit": true, "color": "#aaaaaa", "aod": "hide" },
+    { "type": "hands", "x": 500, "y": 500, "style": "baton", "hourLength": 270, "hourWidth": 30, "minuteLength": 410, "minuteWidth": 20, "color": "#ffffff", "minuteColor": "#ffffff", "seconds": true, "secondLength": 440, "secondWidth": 6, "secondColor": "#ff5500", "center": 20, "centerColor": "#ff5500", "aod": "dim" }
+  ]
+}

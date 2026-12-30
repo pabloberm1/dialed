@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.der
+*.pem
+.DS_Store
+/out/
+*.prg
+*.prg.debug.xml
+tsconfig.tsbuildinfo
+docs/verification/

@@ -1,0 +1,27 @@
+{
+  "v": 1, "name": "Data", "author": "Dialed", "description": "Six numbers at a glance. Battery and Body Battery go red when low, heart rate orange when high.",
+  "bg": { "color": "#000000" },
+  "settings": { "hour12": "system", "units": "system", "aodShift": true, "aodGrid": false, "lowPowerSeconds": false },
+  "elements": [
+    { "type": "date", "x": 500, "y": 150, "format": "ddd d mmm", "font": "space-mono-bold", "size": 42, "case": "upper", "color": "#aaaaaa", "aod": "dim" },
+    { "type": "time", "x": 500, "y": 300, "part": "hm", "sep": ":", "lead": true, "font": "space-mono-bold", "size": 190, "color": "#ffffff", "aod": "show" },
+    { "type": "time", "x": 845, "y": 300, "part": "s", "font": "space-mono-bold", "size": 50, "color": "#00ffaa", "aod": "hide" },
+    { "type": "line", "x": 130, "y": 420, "x2": 870, "y2": 420, "width": 3, "cap": "butt", "color": "#555555", "aod": "hide" },
+    { "type": "line", "x": 500, "y": 440, "x2": 500, "y2": 830, "width": 3, "cap": "butt", "color": "#555555", "aod": "hide" },
+    { "type": "line", "x": 110, "y": 560, "x2": 890, "y2": 560, "width": 3, "cap": "butt", "color": "#555555", "aod": "hide" },
+    { "type": "line", "x": 140, "y": 700, "x2": 860, "y2": 700, "width": 3, "cap": "butt", "color": "#555555", "aod": "hide" },
+    { "type": "text", "x": 470, "y": 455, "text": "HEART", "align": "right", "font": "space-mono", "size": 30, "color": "#555555", "aod": "hide" },
+    { "type": "data", "x": 470, "y": 508, "field": "heartRate", "align": "right", "font": "space-mono-bold", "size": 62, "color": "#ffffff", "aod": "hide", "rules": [{ "when": "above", "value": 150, "color": "#ffaa00" }] },
+    { "type": "text", "x": 530, "y": 455, "text": "STEPS", "align": "left", "font": "space-mono", "size": 30, "color": "#555555", "aod": "hide" },
+    { "type": "data", "x": 530, "y": 508, "field": "steps", "fmt": "short", "align": "left", "font": "space-mono-bold", "size": 62, "color": "#ffffff", "aod": "hide", "rules": [{ "when": "goal", "color": "#55ff55" }] },
+    { "type": "text", "x": 470, "y": 595, "text": "BODY BATT", "align": "right", "font": "space-mono", "size": 30, "color": "#555555", "aod": "hide" },
+    { "type": "data", "x": 470, "y": 648, "field": "bodyBattery", "align": "right", "font": "space-mono-bold", "size": 62, "color": "#55ffff", "aod": "hide", "rules": [{ "when": "below", "value": 25, "color": "#ff5555" }] },
+    { "type": "text", "x": 530, "y": 595, "text": "STRESS", "align": "left", "font": "space-mono", "size": 30, "color": "#555555", "aod": "hide" },
+    { "type": "data", "x": 530, "y": 648, "field": "stress", "align": "left", "font": "space-mono-bold", "size": 62, "color": "#ffffff", "aod": "hide", "rules": [{ "when": "above", "value": 50, "color": "#ffaa00" }] },
+    { "type": "text", "x": 470, "y": 735, "text": "WEATHER", "align": "right", "font": "space-mono", "size": 30, "color": "#555555", "aod": "hide" },
+    { "type": "data", "x": 470, "y": 788, "field": "temperature", "unit": true, "align": "right", "font": "space-mono-bold", "size": 62, "color": "#ffffff", "aod": "hide" },
+    { "type": "text", "x": 530, "y": 735, "text": "BATTERY", "align": "left", "font": "space-mono", "size": 30, "color": "#555555", "aod": "hide" },
+    { "type": "data", "x": 530, "y": 788, "field": "battery", "unit": true, "align": "left", "font": "space-mono-bold", "size": 62, "color": "#ffffff", "aod": "hide", "rules": [{ "when": "below", "value": 20, "color": "#ff5555" }] },
+    { "type": "data", "x": 500, "y": 885, "field": "nextSun", "prefix": "SUN ", "font": "space-mono", "size": 34, "color": "#aaaaaa", "aod": "hide" }
+  ]
+}

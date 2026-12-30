@@ -1,0 +1,16 @@
+{
+  "v": 1, "name": "Tempo", "author": "Dialed", "description": "For runners: steps ring that turns gold at your goal, heart rate, Body Battery and five stars for the weekly mileage goal.",
+  "bg": { "color": "#000000" },
+  "settings": { "hour12": "system", "units": "system", "aodShift": true, "aodGrid": false, "lowPowerSeconds": false },
+  "elements": [
+    { "type": "gaugeArc", "name": "Steps ring", "x": 500, "y": 500, "field": "steps", "r": 470, "start": -140, "end": 140, "width": 22, "cap": "round", "color": "#55ff55", "track": "#1c1c1f", "segments": 1, "gap": 3, "aod": "hide", "rules": [{ "when": "goal", "color": "#ffff00" }] },
+    { "type": "date", "x": 500, "y": 255, "format": "ddd d", "font": "barlowc-semibold", "size": 60, "case": "upper", "tracking": 8, "color": "#aaaaaa", "aod": "dim" },
+    { "type": "time", "x": 500, "y": 450, "part": "hm", "sep": ":", "lead": true, "font": "barlowc-bold", "size": 300, "color": "#ffffff", "aod": "show" },
+    { "type": "icon", "x": 330, "y": 655, "icon": "heart", "size": 46, "weight": 2.5, "solid": true, "color": "#ff5555", "aod": "hide" },
+    { "type": "data", "x": 362, "y": 655, "field": "heartRate", "font": "barlowc-semibold", "size": 72, "align": "left", "color": "#ffffff", "aod": "hide", "rules": [{ "when": "above", "value": 150, "color": "#ffaa00" }] },
+    { "type": "icon", "x": 560, "y": 655, "icon": "zap", "size": 46, "weight": 2.5, "solid": true, "color": "#55ffff", "aod": "hide" },
+    { "type": "data", "x": 592, "y": 655, "field": "bodyBattery", "font": "barlowc-semibold", "size": 72, "align": "left", "color": "#ffffff", "aod": "hide", "rules": [{ "when": "below", "value": 25, "color": "#ff5555" }] },
+    { "type": "gaugeDots", "name": "Weekly miles", "x": 500, "y": 790, "field": "weeklyRun", "goal": 40000, "segments": 5, "dot": 22, "spacing": 62, "shape": "star", "color": "#ffff00", "track": "#555555", "aod": "hide" },
+    { "type": "data", "x": 500, "y": 868, "field": "weeklyRun", "font": "barlowc-semibold", "size": 40, "unit": true, "color": "#aaaaaa", "case": "upper", "aod": "hide" }
+  ]
+}

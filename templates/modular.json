@@ -1,0 +1,204 @@
+{
+  "v": 1,
+  "name": "Modular",
+  "author": "Dialed",
+  "description": "Four rounded tiles (heart rate, Body Battery, weather, stress) and a steps bar. Swap any tile for any data.",
+  "bg": {
+    "color": "#000000"
+  },
+  "settings": {
+    "hour12": "system",
+    "units": "system",
+    "aodShift": true,
+    "aodGrid": false,
+    "lowPowerSeconds": false
+  },
+  "elements": [
+    {
+      "type": "date",
+      "x": 500,
+      "y": 175,
+      "format": "ddd d mmm",
+      "font": "barlow-medium",
+      "size": 40,
+      "case": "upper",
+      "tracking": 4,
+      "color": "#ffaa00",
+      "aod": "dim"
+    },
+    {
+      "type": "time",
+      "x": 500,
+      "y": 300,
+      "part": "hm",
+      "sep": ":",
+      "lead": true,
+      "font": "barlow-medium",
+      "size": 190,
+      "color": "#ffffff",
+      "aod": "show"
+    },
+    {
+      "type": "rect",
+      "x": 345,
+      "y": 520,
+      "w": 290,
+      "h": 140,
+      "radius": 30,
+      "stroke": 0,
+      "color": "#1c1c1f",
+      "aod": "hide"
+    },
+    {
+      "type": "icon",
+      "x": 260,
+      "y": 520,
+      "icon": "heart",
+      "size": 52,
+      "weight": 2.5,
+      "color": "#ff5555",
+      "aod": "hide"
+    },
+    {
+      "type": "data",
+      "x": 305,
+      "y": 520,
+      "field": "heartRate",
+      "font": "barlow-bold",
+      "size": 70,
+      "align": "left",
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "rect",
+      "x": 655,
+      "y": 520,
+      "w": 290,
+      "h": 140,
+      "radius": 30,
+      "stroke": 0,
+      "color": "#1c1c1f",
+      "aod": "hide"
+    },
+    {
+      "type": "icon",
+      "x": 570,
+      "y": 520,
+      "icon": "zap",
+      "size": 52,
+      "weight": 2.5,
+      "color": "#55ffff",
+      "aod": "hide"
+    },
+    {
+      "type": "data",
+      "x": 615,
+      "y": 520,
+      "field": "bodyBattery",
+      "font": "barlow-bold",
+      "size": 70,
+      "align": "left",
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "rect",
+      "x": 345,
+      "y": 680,
+      "w": 290,
+      "h": 140,
+      "radius": 30,
+      "stroke": 0,
+      "color": "#1c1c1f",
+      "aod": "hide"
+    },
+    {
+      "type": "icon",
+      "x": 260,
+      "y": 680,
+      "icon": "weather",
+      "size": 52,
+      "weight": 2.5,
+      "color": "#ffff55",
+      "aod": "hide"
+    },
+    {
+      "type": "data",
+      "x": 305,
+      "y": 680,
+      "field": "temperature",
+      "font": "barlow-bold",
+      "size": 70,
+      "align": "left",
+      "color": "#ffffff",
+      "aod": "hide",
+      "unit": true
+    },
+    {
+      "type": "rect",
+      "x": 655,
+      "y": 680,
+      "w": 290,
+      "h": 140,
+      "radius": 30,
+      "stroke": 0,
+      "color": "#1c1c1f",
+      "aod": "hide"
+    },
+    {
+      "type": "icon",
+      "x": 570,
+      "y": 680,
+      "icon": "activity",
+      "size": 52,
+      "weight": 2.5,
+      "color": "#ffaa00",
+      "aod": "hide"
+    },
+    {
+      "type": "data",
+      "x": 615,
+      "y": 680,
+      "field": "stress",
+      "font": "barlow-bold",
+      "size": 70,
+      "align": "left",
+      "color": "#ffffff",
+      "aod": "hide"
+    },
+    {
+      "type": "gaugeBar",
+      "x": 500,
+      "y": 820,
+      "field": "steps",
+      "w": 420,
+      "h": 22,
+      "radius": 11,
+      "segments": 1,
+      "gap": 6,
+      "vertical": false,
+      "color": "#55ff55",
+      "track": "#1c1c1f",
+      "aod": "hide",
+      "rules": [
+        {
+          "when": "goal",
+          "color": "#ffff00"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "x": 500,
+      "y": 878,
+      "field": "steps",
+      "fmt": "commas",
+      "suffix": " steps",
+      "font": "barlow-medium",
+      "size": 34,
+      "color": "#aaaaaa",
+      "aod": "hide"
+    }
+  ]
+}
