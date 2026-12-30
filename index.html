@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Dialed: free Garmin watch face maker (no code, open source)</title>
+    <meta name="description" content="Make your own Garmin watch face in your browser: drag and drop, goal rings, your photo, always-on. Works with Forerunner, fēnix, epix, Venu and vívoactive. Free and open source." />
+    <link rel="canonical" href="https://pabloberm1.github.io/dialed/" />
+    <meta name="keywords" content="Garmin watch face maker, Garmin watch face designer, custom Garmin watch face, Connect IQ watch face, Forerunner 265 watch face, fenix watch face, Face It alternative" />
+    <meta name="theme-color" content="#07090d" />
+    <script>
+      // Pick light or dark before the first paint (no flash). Matches useAppearance() in src/app/ui.tsx.
+      (function () {
+        var c = null;
+        try { c = localStorage.getItem('dialed:appearance'); } catch (e) {}
+        var dark = c === 'dark' || (c !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:title" content="Dialed: get your watch face dialed" />
+    <meta property="og:description" content="Free, open-source watch faces for Garmin. Design it, export it, wear it." />
+    <meta property="og:image" content="https://pabloberm1.github.io/dialed/og.png" />
+    <meta property="og:url" content="https://pabloberm1.github.io/dialed/" />
+    <meta name="twitter:image" content="https://pabloberm1.github.io/dialed/og.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+      <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dialed","applicationCategory":"DesignApplication","operatingSystem":"Web, macOS, Windows","url":"https://pabloberm1.github.io/dialed/","description":"Free, open-source Garmin watch face maker. Design in your browser, install on your watch.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/pabloberm1/dialed"}
+    </script>
+    <script>
+      // Privacy-friendly visitor counts (GoatCounter: no cookies). Only on the public site.
+      if (location.hostname === 'pabloberm1.github.io') {
+        var gc = document.createElement('script');
+        gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
+        gc.dataset.goatcounter = 'https://dialed.goatcounter.com/count';
+        document.head.appendChild(gc);
+      }
+    </script>
+    <script type="module" crossorigin src="/dialed/assets/index-BwNnyvVN.js"></script>
+    <link rel="stylesheet" crossorigin href="/dialed/assets/index-Bx2nXL9x.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
