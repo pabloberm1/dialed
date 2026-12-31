@@ -21,8 +21,8 @@ Dialed (browser) ── fetch, http://127.0.0.1:47265 ──► Dialed Helper �
 **First time (about 5 minutes):**
 
 1. In Dialed, Export › **Get Dialed Helper**. Open the zip and drag **Dialed Helper** into Applications.
-2. Open it. It isn't signed by Apple yet, so the first time: right-click it › **Open** › **Open** (or System Settings
-   › Privacy & Security › **Open Anyway**). It lives in the menu bar.
+2. Open it. It isn't signed by Apple yet, so the first time macOS says it can't verify it: click **Done**, then
+   System Settings › Privacy & Security › scroll down › **Open Anyway**. It lives in the menu bar.
 3. Its page opens in your browser. Tick Garmin's license and click **Set up**. It downloads Java (Eclipse Temurin)
    and Garmin's Connect IQ SDK, and makes your developer key, by itself.
 4. **One step with your Garmin account.** Garmin hands out watch files ("device files") only to signed-in developers,
@@ -176,7 +176,7 @@ release must carry them.
 
 **Signing (needs an Apple Developer account):** set `DEVELOPER_ID` (and `NOTARY_PROFILE`) for `build-mac.sh`, or the
 `MACOS_CERT_P12`, `MACOS_CERT_PASSWORD`, `MACOS_DEVELOPER_ID`, `APPLE_ID`, `APPLE_TEAM_ID`, `APPLE_APP_PASSWORD`
-secrets for the workflow. It signs with the hardened runtime and notarizes; then the right-click › Open step goes
+secrets for the workflow. It signs with the hardened runtime and notarizes; then the Open Anyway step goes
 away (update the text in `src/app/helper/HelperInstall.tsx` and above). Unsigned builds are ad-hoc signed, which Apple
 silicon needs to run them at all.
 

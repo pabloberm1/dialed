@@ -93,7 +93,7 @@ Garmin's compiler is free, but its license doesn't allow anyone to bundle it, so
 **One click, with Dialed Helper** (Mac; Windows in preview). A small menu-bar app that gets Java and Garmin's SDK
 from their makers for you, compiles the face and copies it to the watch over USB:
 
-1. **Once (about 5 minutes):** Export › **Get Dialed Helper**, open it (the first time: right-click › Open), click
+1. **Once (about 5 minutes):** Export › **Get Dialed Helper**, open it (the first time: System Settings › Privacy & Security › Open Anyway), click
    **Set up** on its page, and sign in to Garmin once in Garmin's SDK Manager to download your watch's files (Garmin
    gives those only to signed-in developers). Already have the SDK Manager? Nothing to set up.
 2. **Every time:** plug in the watch, Dialed shows "FR 265 connected", click **Install on my watch**. About 20 seconds.

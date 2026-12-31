@@ -209,7 +209,7 @@ export function HelperInstall({ design, current, picked }: { design: Design; cur
       {get && (
         <ol className="hx-get">
           <li><strong>Download Dialed Helper</strong> for {os === 'win' ? 'Windows (preview)' : 'Mac'} and open the zip{os === 'mac' ? '; drag Dialed Helper into Applications' : ''}.</li>
-          <li><strong>Open it.</strong> {os === 'mac' ? <>The first time, right-click it › <em>Open</em> › <em>Open</em>: it isn’t signed by Apple yet.</> : <>If Windows SmartScreen warns, choose <em>More info</em> › <em>Run anyway</em>.</>}</li>
+          <li><strong>Open it.</strong> {os === 'mac' ? <>The first time, macOS says it can’t verify it (it isn’t signed by Apple yet): click <em>Done</em>, then open System Settings › Privacy &amp; Security, scroll down and click <em>Open Anyway</em>.</> : <>If Windows SmartScreen warns, choose <em>More info</em> › <em>Run anyway</em>.</>}</li>
           <li><strong>Its page opens in your browser:</strong> click Set up. Then come back here; Dialed finds it by itself.</li>
         </ol>
       )}
